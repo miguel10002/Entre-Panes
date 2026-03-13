@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ITEM: Tarjeta de producto en el grid del Home
+     Imagen arriba + nombre + precio + botón agregar -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:layout_margin="6dp"
+    android:padding="0dp">
+
+    <!-- Imagen del producto -->
+    <ImageView
+        android:id="@+id/iv_producto"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/img_product"
+        android:scaleType="centerCrop"
+        android:src="@mipmap/ic_launcher"
+        android:contentDescription="Imagen del producto"/>
+
+    <!-- Contenido inferior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <!-- Badge de categoría -->
+        <TextView
+            android:id="@+id/tv_categoria"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sánguches"
+            android:textColor="@color/accent_amber"
+            android:textSize="@dimen/text_xs"
+            android:textAllCaps="true"
+            android:letterSpacing="0.08"/>
+
+        <!-- Nombre del producto -->
+        <TextView
+            android:id="@+id/tv_nombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Sánguche de Pollo"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_sm"
+            android:maxLines="2"
+            android:ellipsize="end"/>
+
+        <!-- Descripción corta -->
+        <TextView
+            android:id="@+id/tv_descripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Descripción del producto"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_xs"
+            android:maxLines="2"
+            android:ellipsize="end"/>
+
+        <!-- Precio -->
+        <TextView
+            android:id="@+id/tv_precio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="S/ 27.00"
+            android:textColor="@color/accent_amber"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_lg"/>
+
+        <!-- Botón + Agregar -->
+        <Button
+            android:id="@+id/btn_agregar"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="8dp"
+            android:text="+ Agregar"
+            android:textColor="@color/text_on_amber"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_sm"
+            android:background="@drawable/bg_button_amber"/>
+
+    </LinearLayout>
+
+</LinearLayout>

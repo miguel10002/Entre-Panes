@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ANDROID MANIFEST — Entre Panes Delivery
+    Registra todas las Activities de la app.
+
+    NOTA: Cuando conectes la API necesitarás
+    agregar el permiso de internet (ya incluido abajo).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Permiso de internet para cuando conectes la API -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.EntrePane">
+
+        <!-- SPLASH — pantalla de entrada (LAUNCHER) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- HOME — catálogo de productos -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+        <!-- CARRITO — lista de productos seleccionados -->
+        <activity
+            android:name=".CartActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+        <!-- CHECKOUT — datos de entrega y pago -->
+        <activity
+            android:name=".CheckoutActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"/>
+        <!--
+            adjustResize: el teclado sube el campo de dirección
+            para que no quede tapado
+        -->
+
+        <!-- CONFIRMACIÓN — pedido confirmado -->
+        <activity
+            android:name=".OrderConfirmActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+    </application>
+
+</manifest>

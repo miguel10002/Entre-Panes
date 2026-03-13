@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT: Carrito de compras -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary">
+
+    <!-- Toolbar con flecha de regreso -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_cart"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_primary"
+        app:titleTextColor="@color/accent_amber"
+        app:navigationIconTint="@color/accent_amber"/>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="@color/border"/>
+
+    <!-- ── ESTADO VACÍO ── -->
+    <LinearLayout
+        android:id="@+id/layout_carrito_vacio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/pad_xl"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🛒"
+            android:textSize="64sp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Tu carrito está vacío"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_lg"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Agrega productos desde el catálogo"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_sm"/>
+
+    </LinearLayout>
+
+    <!-- ── ESTADO CON PRODUCTOS ── -->
+    <LinearLayout
+        android:id="@+id/layout_carrito_lleno"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <!-- Lista de productos en el carrito -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_carrito"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="@dimen/pad_sm"
+            android:clipToPadding="false"/>
+
+        <!-- Divider -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/border"/>
+
+        <!-- Footer: vaciar + subtotal + botón pagar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/pad_md"
+            android:background="@color/bg_surface">
+
+            <!-- Botón "Vaciar carrito" (texto rojo pequeño) -->
+            <TextView
+                android:id="@+id/tv_vaciar_carrito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:text="🗑 Vaciar carrito"
+                android:textColor="@color/danger"
+                android:textSize="@dimen/text_sm"
+                android:padding="@dimen/pad_sm"/>
+
+            <!-- Subtotal -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Subtotal:"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_md"/>
+
+                <TextView
+                    android:id="@+id/tv_subtotal_cart"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="S/ 0.00"
+                    android:textColor="@color/accent_amber"
+                    android:textStyle="bold"
+                    android:textSize="@dimen/text_xl"/>
+
+            </LinearLayout>
+
+            <!-- Botón PROCEDER AL PAGO -->
+            <Button
+                android:id="@+id/btn_proceder_pago"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:text="PROCEDER AL PAGO"
+                style="@style/BtnPrimary"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ITEM: Fila de producto en el carrito
+     Imagen | Nombre + precio | [−] cantidad [+] | Subtotal | Eliminar -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_card"
+    android:layout_margin="6dp"
+    android:padding="12dp"
+    android:gravity="center_vertical">
+
+    <!-- Imagen del producto -->
+    <ImageView
+        android:id="@+id/iv_producto_cart"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:scaleType="centerCrop"
+        android:background="@color/bg_surface"
+        android:src="@mipmap/ic_launcher"
+        android:contentDescription="Imagen del producto"/>
+
+    <!-- Nombre + precio unitario + controles -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="8dp">
+
+        <!-- Nombre -->
+        <TextView
+            android:id="@+id/tv_nombre_cart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sánguche de Pollo"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_sm"
+            android:maxLines="2"
+            android:ellipsize="end"/>
+
+        <!-- Precio unitario -->
+        <TextView
+            android:id="@+id/tv_precio_unit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="S/ 27.00 c/u"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_xs"/>
+
+        <!-- Controles de cantidad: [−] N [+] -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical">
+
+            <!-- Botón − -->
+            <ImageButton
+                android:id="@+id/btn_reducir"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@android:drawable/ic_input_delete"
+                android:background="@drawable/bg_surface"
+                android:scaleType="fitCenter"
+                android:padding="6dp"
+                android:contentDescription="Reducir cantidad"/>
+
+            <!-- Cantidad actual -->
+            <TextView
+                android:id="@+id/tv_cantidad"
+                android:layout_width="36dp"
+                android:layout_height="wrap_content"
+                android:text="1"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:textSize="@dimen/text_md"
+                android:gravity="center"/>
+
+            <!-- Botón + -->
+            <ImageButton
+                android:id="@+id/btn_aumentar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@android:drawable/ic_input_add"
+                android:background="@drawable/bg_button_amber"
+                android:scaleType="fitCenter"
+                android:padding="6dp"
+                android:contentDescription="Aumentar cantidad"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Columna derecha: subtotal + eliminar -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
+
+        <!-- Subtotal del ítem -->
+        <TextView
+            android:id="@+id/tv_subtotal_item"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="S/ 27.00"
+            android:textColor="@color/accent_amber"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_md"/>
+
+        <!-- Botón eliminar ítem (papelera) -->
+        <ImageButton
+            android:id="@+id/btn_eliminar_item"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="8dp"
+            android:src="@android:drawable/ic_menu_delete"
+            android:background="@color/transparent"
+            android:tint="@color/danger"
+            android:contentDescription="Eliminar producto del carrito"/>
+
+    </LinearLayout>
+
+</LinearLayout>

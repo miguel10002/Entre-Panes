@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================
+        TEMA PRINCIPAL — Entre Panes
+        NoActionBar: manejamos toolbar manualmente
+        ============================================ -->
+    <style name="Theme.EntrePane" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/accent_amber</item>
+        <item name="colorPrimaryDark">@color/bg_primary</item>
+        <item name="colorAccent">@color/accent_amber</item>
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:statusBarColor">@color/bg_primary</item>
+        <item name="android:navigationBarColor">@color/bg_primary</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <!-- RadioButton color amber -->
+        <item name="colorControlActivated">@color/accent_amber</item>
+    </style>
+
+    <!-- Splash sin animación de transición -->
+    <style name="Theme.EntrePane.Splash" parent="Theme.EntrePane">
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Estilo Toolbar oscuro -->
+    <style name="ToolbarStyle" parent="Widget.MaterialComponents.Toolbar">
+        <item name="android:background">@color/bg_primary</item>
+        <item name="titleTextColor">@color/accent_amber</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Botón primario amber — se aplica como style en XML -->
+    <style name="BtnPrimary">
+        <item name="android:background">@drawable/bg_button_amber</item>
+        <item name="android:textColor">@color/text_on_amber</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/text_md</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Botón danger — vaciar carrito, cancelar -->
+    <style name="BtnDanger">
+        <item name="android:background">@color/transparent</item>
+        <item name="android:textColor">@color/danger</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/text_sm</item>
+    </style>
+
+    <!-- Texto precio amber grande -->
+    <style name="TextPrice">
+        <item name="android:textColor">@color/accent_amber</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">@dimen/text_lg</item>
+    </style>
+
+    <!-- Label muted uppercase -->
+    <style name="TextLabel">
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textSize">@dimen/text_xs</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+</resources>

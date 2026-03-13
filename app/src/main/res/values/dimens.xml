@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Espaciados -->
+    <dimen name="pad_xs">4dp</dimen>
+    <dimen name="pad_sm">8dp</dimen>
+    <dimen name="pad_md">16dp</dimen>
+    <dimen name="pad_lg">24dp</dimen>
+    <dimen name="pad_xl">32dp</dimen>
+
+    <!-- Radios -->
+    <dimen name="card_radius">12dp</dimen>
+    <dimen name="btn_radius">8dp</dimen>
+    <dimen name="chip_radius">20dp</dimen>
+
+    <!-- Tamaños de componentes -->
+    <dimen name="img_product">150dp</dimen>
+    <dimen name="img_splash">120dp</dimen>
+    <dimen name="fab_margin">16dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="badge_size">20dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="divider_height">1dp</dimen>
+
+    <!-- Textos -->
+    <dimen name="text_xs">11sp</dimen>
+    <dimen name="text_sm">13sp</dimen>
+    <dimen name="text_md">15sp</dimen>
+    <dimen name="text_lg">18sp</dimen>
+    <dimen name="text_xl">24sp</dimen>
+    <dimen name="text_2xl">32sp</dimen>
+    <dimen name="text_3xl">48sp</dimen>
+</resources>

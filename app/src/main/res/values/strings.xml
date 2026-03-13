@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nombre de la app -->
+    <string name="app_name">Entre Panes</string>
+    <string name="tagline">Delivery · Jesús María</string>
+
+    <!-- Categorías -->
+    <string name="all_categories">Todos</string>
+
+    <!-- Botones -->
+    <string name="btn_add">+ Agregar</string>
+    <string name="btn_view_cart">Ver carrito</string>
+    <string name="btn_proceed">PROCEDER AL PAGO</string>
+    <string name="btn_confirm">CONFIRMAR PEDIDO</string>
+    <string name="btn_home">VOLVER AL INICIO</string>
+    <string name="btn_clear_cart">🗑 Vaciar carrito</string>
+    <string name="btn_keep_buying">← Seguir comprando</string>
+
+    <!-- Labels generales -->
+    <string name="label_subtotal">Subtotal:</string>
+    <string name="label_delivery">Delivery:</string>
+    <string name="label_total">TOTAL:</string>
+    <string name="label_free">GRATIS</string>
+    <string name="label_delivery_type">TIPO DE ENTREGA</string>
+    <string name="label_payment">MÉTODO DE PAGO</string>
+    <string name="label_summary">RESUMEN DEL PEDIDO</string>
+    <string name="label_estimated">Tiempo estimado:</string>
+    <string name="label_order_number">Pedido #</string>
+
+    <!-- Opciones de entrega -->
+    <string name="opt_pickup">🏪 Recojo en local</string>
+    <string name="opt_delivery">🛵 Envío a domicilio</string>
+    <string name="pickup_addr">Av. Jesús María 123, Lima</string>
+    <string name="pickup_time">10–15 min · GRATIS</string>
+    <string name="delivery_time">25–40 min · S/ 5.00</string>
+
+    <!-- Métodos de pago -->
+    <string name="pay_cash">💵 Efectivo al recibir</string>
+    <string name="pay_yape">📱 Yape / Plin</string>
+    <string name="pay_card">💳 Tarjeta</string>
+
+    <!-- Mensajes -->
+    <string name="empty_cart">Tu carrito está vacío</string>
+    <string name="order_done">¡Pedido confirmado!</string>
+    <string name="order_sub">Estamos preparando tu pedido 🥪</string>
+
+    <!-- Hints -->
+    <string name="hint_address">📍 Ingresa tu dirección de entrega...</string>
+
+    <!-- Títulos de pantallas -->
+    <string name="cart_title">Carrito</string>
+    <string name="checkout_title">Confirmar pedido</string>
+    <string name="confirm_title">¡Listo!</string>
+</resources>

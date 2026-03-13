@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT: Confirmación del pedido ✅ -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="@dimen/pad_lg">
+
+        <!-- Espacio superior -->
+        <View android:layout_width="match_parent" android:layout_height="32dp"/>
+
+        <!-- Círculo verde con check animado -->
+        <FrameLayout
+            android:layout_width="96dp"
+            android:layout_height="96dp">
+
+            <View
+                android:id="@+id/iv_check_circle"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:background="@drawable/bg_success_circle"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="✓"
+                android:textColor="@color/white"
+                android:textSize="48sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+        </FrameLayout>
+
+        <!-- Título ¡Pedido confirmado! -->
+        <TextView
+            android:id="@+id/tv_order_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="¡Pedido confirmado!"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_xl"
+            android:textStyle="bold"/>
+
+        <!-- Subtítulo -->
+        <TextView
+            android:id="@+id/tv_order_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Estamos preparando tu pedido 🥪"
+            android:textColor="@color/text_muted"
+            android:textSize="@dimen/text_sm"/>
+
+        <!-- Número de pedido -->
+        <TextView
+            android:id="@+id/tv_order_id"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Pedido #0001"
+            android:textColor="@color/accent_amber"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_lg"/>
+
+        <!-- Divider -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/border" android:layout_marginVertical="20dp"/>
+
+        <!-- ── Resumen de productos ── -->
+        <LinearLayout
+            android:id="@+id/layout_items_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_surface"
+            android:padding="@dimen/pad_md"/>
+        <!-- Los TextViews de productos se agregan dinámicamente -->
+
+        <!-- ── Info de entrega ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_surface"
+            android:padding="@dimen/pad_md"
+            android:layout_marginTop="12dp">
+
+            <!-- Tipo de entrega -->
+            <TextView
+                android:id="@+id/tv_tipo_entrega_confirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏪 Recojo en local"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                android:textSize="@dimen/text_md"/>
+
+            <!-- Dirección -->
+            <TextView
+                android:id="@+id/tv_direccion_confirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_sm"/>
+
+            <!-- Tiempo estimado -->
+            <TextView
+                android:id="@+id/tv_tiempo_estimado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/success"
+                android:textStyle="bold"
+                android:textSize="@dimen/text_sm"/>
+
+            <!-- Divider -->
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/border" android:layout_marginVertical="12dp"/>
+
+            <!-- Método de pago -->
+            <TextView
+                android:id="@+id/tv_metodo_pago_confirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_sm"/>
+
+        </LinearLayout>
+
+        <!-- TOTAL FINAL -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:padding="@dimen/pad_md">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="TOTAL PAGADO:"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_md"/>
+
+            <TextView
+                android:id="@+id/tv_total_final_confirm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="S/ 0.00"
+                android:textColor="@color/accent_amber"
+                android:textStyle="bold"
+                android:textSize="@dimen/text_2xl"/>
+
+        </LinearLayout>
+
+        <!-- Espacio antes del botón -->
+        <View android:layout_width="match_parent" android:layout_height="24dp"/>
+
+        <!-- Botón VOLVER AL INICIO -->
+        <Button
+            android:id="@+id/btn_volver_inicio"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="VOLVER AL INICIO"
+            style="@style/BtnPrimary"/>
+
+        <!-- Espacio final -->
+        <View android:layout_width="match_parent" android:layout_height="24dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

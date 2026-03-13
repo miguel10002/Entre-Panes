@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT: Home — Catálogo de productos
+     Toolbar + categorías horizontales + grid de productos + botón flotante -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    <!-- ── Toolbar ───────────────────────────── -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/bg_primary"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_home"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/bg_primary"
+            app:titleTextColor="@color/accent_amber">
+
+            <!-- Badge del carrito en el toolbar (derecha) -->
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginEnd="16dp">
+
+                <!-- Ícono carrito -->
+                <TextView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:text="🛒"
+                    android:textSize="20sp"
+                    android:gravity="center"/>
+
+                <!-- Badge número -->
+                <TextView
+                    android:id="@+id/tv_badge_carrito"
+                    android:layout_width="@dimen/badge_size"
+                    android:layout_height="@dimen/badge_size"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/bg_success_circle"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/text_xs"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:visibility="gone"/>
+
+            </FrameLayout>
+
+        </androidx.appcompat.widget.Toolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ── Contenido principal ───────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Chips de categorías (scroll horizontal) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_categorias"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="4dp"
+            android:clipToPadding="false"/>
+
+        <!-- Divider sutil -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/border"
+            android:layout_marginTop="4dp"/>
+
+        <!-- ProgressBar carga de productos -->
+        <ProgressBar
+            android:id="@+id/progress_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/accent_amber"
+            android:layout_marginTop="48dp"
+            android:visibility="gone"
+            android:layout_weight="0"/>
+
+        <!-- Estado vacío (sin productos) -->
+        <LinearLayout
+            android:id="@+id/layout_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="@dimen/pad_xl"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🥪"
+                android:textSize="48sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="No hay productos disponibles"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_md"/>
+        </LinearLayout>
+
+        <!-- Grid de productos (2 columnas) -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_productos"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:padding="@dimen/pad_sm"
+            android:clipToPadding="false"
+            android:paddingBottom="88dp"/>
+        <!-- paddingBottom: espacio para el botón flotante -->
+
+    </LinearLayout>
+
+    <!-- ── Botón flotante "Ver carrito" ──────── -->
+    <!-- Fijo en la parte inferior, visible solo cuando hay items -->
+    <LinearLayout
+        android:id="@+id/btn_ver_carrito"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom"
+        android:layout_margin="@dimen/fab_margin"
+        android:background="@drawable/bg_button_amber"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:visibility="gone"
+        android:elevation="8dp">
+
+        <!-- Ícono carrito -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🛒"
+            android:textSize="20sp"/>
+
+        <!-- Cantidad de productos -->
+        <TextView
+            android:id="@+id/tv_carrito_cantidad"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/text_on_amber"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_md"/>
+
+        <!-- Total del carrito -->
+        <TextView
+            android:id="@+id/tv_carrito_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_on_amber"
+            android:textStyle="bold"
+            android:textSize="@dimen/text_lg"/>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

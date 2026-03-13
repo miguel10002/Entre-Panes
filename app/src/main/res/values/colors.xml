@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================
+         PALETA ENTRE PANES — Dark Theme
+         Basada en Tailwind stone + amber
+         ============================================ -->
+
+    <!-- Fondos -->
+    <color name="bg_primary">#0C0A09</color>
+    <color name="bg_surface">#1C1917</color>
+    <color name="bg_card">#292524</color>
+    <color name="border">#3C3533</color>
+
+    <!-- Acento amber -->
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_amber_dark">#D97706</color>
+    <color name="accent_amber_light">#FCD34D</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#E7E5E4</color>
+    <color name="text_secondary">#A8A29E</color>
+    <color name="text_muted">#78716C</color>
+    <color name="text_on_amber">#0C0A09</color>
+
+    <!-- Estados -->
+    <color name="success">#059669</color>
+    <color name="danger">#DC2626</color>
+    <color name="warning">#F59E0B</color>
+
+    <!-- Utilidades -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="overlay">#99000000</color>
+</resources>

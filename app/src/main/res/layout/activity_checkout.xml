@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT: Checkout — Confirmar pedido -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary">
+
+    <!-- Toolbar con flecha atrás -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_checkout"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg_primary"
+        app:titleTextColor="@color/accent_amber"
+        app:navigationIconTint="@color/accent_amber"/>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="@color/border"/>
+
+    <!-- Contenido scrolleable -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/pad_md">
+
+            <!-- ── SECCIÓN: TIPO DE ENTREGA ──────── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TIPO DE ENTREGA"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_xs"
+                android:textAllCaps="true"
+                android:letterSpacing="0.12"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_surface"
+                android:padding="@dimen/pad_md">
+
+                <RadioGroup
+                    android:id="@+id/rg_entrega"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Opción: Recojo en local -->
+                    <RadioButton
+                        android:id="@+id/rb_recojo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🏪 Recojo en local"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:buttonTint="@color/accent_amber"
+                        android:checked="true"/>
+
+                    <!-- Info del local -->
+                    <TextView
+                        android:id="@+id/tv_direccion_local"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="36dp"
+                        android:text="Av. Jesús María 123, Lima"
+                        android:textColor="@color/text_muted"
+                        android:textSize="@dimen/text_sm"/>
+
+                    <TextView
+                        android:id="@+id/tv_tiempo_recojo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="36dp"
+                        android:layout_marginBottom="12dp"
+                        android:text="10–15 min · GRATIS"
+                        android:textColor="@color/success"
+                        android:textSize="@dimen/text_sm"
+                        android:textStyle="bold"/>
+
+                    <!-- Opción: Envío a domicilio -->
+                    <RadioButton
+                        android:id="@+id/rb_delivery"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="🛵 Envío a domicilio"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:buttonTint="@color/accent_amber"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="36dp"
+                        android:text="25–40 min · S/ 5.00"
+                        android:textColor="@color/text_muted"
+                        android:textSize="@dimen/text_sm"/>
+
+                </RadioGroup>
+
+                <!-- Campo de dirección (visible solo si elige delivery) -->
+                <LinearLayout
+                    android:id="@+id/layout_direccion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/et_direccion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/hint_address"
+                        android:textColorHint="@color/text_muted"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:background="@drawable/bg_card"
+                        android:padding="@dimen/pad_md"
+                        android:inputType="textPostalAddress"
+                        android:maxLines="2"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ── SECCIÓN: MÉTODO DE PAGO ────────── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MÉTODO DE PAGO"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_xs"
+                android:textAllCaps="true"
+                android:letterSpacing="0.12"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_surface"
+                android:padding="@dimen/pad_md">
+
+                <RadioGroup
+                    android:id="@+id/rg_pago"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:id="@+id/rb_efectivo"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="@string/pay_cash"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:buttonTint="@color/accent_amber"
+                        android:checked="true"/>
+
+                    <RadioButton
+                        android:id="@+id/rb_yape"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="@string/pay_yape"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:buttonTint="@color/accent_amber"/>
+
+                    <RadioButton
+                        android:id="@+id/rb_tarjeta"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="@string/pay_card"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"
+                        android:buttonTint="@color/accent_amber"/>
+
+                </RadioGroup>
+
+            </LinearLayout>
+
+            <!-- ── SECCIÓN: RESUMEN DEL PEDIDO ──────── -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RESUMEN"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_xs"
+                android:textAllCaps="true"
+                android:letterSpacing="0.12"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_surface"
+                android:padding="@dimen/pad_md">
+
+                <!-- Subtotal -->
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Subtotal:"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_md"/>
+                    <TextView android:id="@+id/tv_resumen_subtotal"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="S/ 0.00"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_md"/>
+                </LinearLayout>
+
+                <!-- Delivery -->
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Delivery:"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="@dimen/text_md"/>
+                    <TextView android:id="@+id/tv_resumen_delivery"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="GRATIS"
+                        android:textColor="@color/success"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/text_md"/>
+                </LinearLayout>
+
+                <!-- Divider -->
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/border" android:layout_marginBottom="12dp"/>
+
+                <!-- TOTAL FINAL -->
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="TOTAL:"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/text_lg"/>
+                    <TextView android:id="@+id/tv_resumen_total"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="S/ 0.00"
+                        android:textColor="@color/accent_amber"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/text_xl"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Espacio final antes del botón -->
+            <View android:layout_width="match_parent" android:layout_height="24dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- ── Botón confirmar (fijo abajo) ──────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/pad_md"
+        android:background="@color/bg_surface">
+
+        <Button
+            android:id="@+id/btn_confirmar_pedido"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="CONFIRMAR PEDIDO"
+            style="@style/BtnPrimary"/>
+
+    </LinearLayout>
+
+</LinearLayout>

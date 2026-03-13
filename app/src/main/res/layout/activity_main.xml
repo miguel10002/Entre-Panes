@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT: Splash Screen
+     Fondo negro, logo centrado, barra de progreso abajo -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="@color/bg_primary"
+    android:padding="@dimen/pad_xl">
+
+    <!-- Espacio superior -->
+    <View android:layout_width="0dp" android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Logo de la app -->
+    <!-- Aumentamos el tamaño a 180dp para que sea "grande" y quitamos alpha="0" -->
+    <ImageView
+        android:id="@+id/iv_logo_splash"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:src="@mipmap/ic_launcher"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo Entre Panes"/>
+
+    <!-- Nombre de la app -->
+    <TextView
+        android:id="@+id/tv_app_name_splash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="ENTRE PANES"
+        android:textColor="@color/accent_amber"
+        android:textSize="@dimen/text_2xl"
+        android:textStyle="bold"
+        android:letterSpacing="0.2"/>
+
+    <!-- Tagline -->
+    <TextView
+        android:id="@+id/tv_tagline_splash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/tagline"
+        android:textColor="@color/text_muted"
+        android:textSize="@dimen/text_sm"
+        android:letterSpacing="0.1"/>
+
+    <!-- Espacio central -->
+    <View android:layout_width="0dp" android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- Barra de progreso (carga) -->
+    <ProgressBar
+        android:id="@+id/progress_splash"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="180dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="48dp"
+        android:indeterminate="true"
+        android:progressTint="@color/accent_amber"
+        android:indeterminateTint="@color/accent_amber"/>
+
+</LinearLayout>
